@@ -1,0 +1,148 @@
+AUTOwn’25 – Autonomous Drone Simulation Submission
+
+Team Name: AUTONO_KL
+Competition: AUTOwn’25 – Operation: Virasat
+Stage: Stage 1 – Simulation Round
+
+
+1. SYSTEM REQUIREMENTS
+
+Operating System: Ubuntu 22.04 LTS
+ROS Version: ROS 2 Humble
+Simulator: Gazebo (Classic)
+Autopilot: PX4 SITL
+Programming Language: Python 3
+
+
+2. PROJECT DESCRIPTION
+
+This project implements a fully autonomous drone system designed to operate in a GPS-denied indoor environment.
+
+The drone performs the following tasks autonomously:
+- Automatic arming and OFFBOARD mode switching
+- Waypoint-based navigation
+- ArUco marker detection for artifact identification
+- Stable hover near the target artifact
+- Autonomous landing
+
+No manual control is used during the mission execution.
+
+
+3. FOLDER STRUCTURE
+
+AUTOwn25-TeamName/
+│
+├── src/
+│   └── autown25_drone/
+│       ├── mission_launcher.py
+│       ├── offboard_controller.py
+│       ├── drone_controller.py
+│       ├── autonomous_navigator.py
+│       ├── waypoint_manager.py
+│       ├── waypoint_follower.py
+│       ├── state_machine.py
+│       ├── aruco_detector.py
+│       ├── marker_tracker.py
+│       ├── optical_flow_estimator.py
+│       ├── logger.py
+│       └── __init__.py
+│
+├── launch/
+│   └── mission.launch.py
+│
+├── requirements.txt
+├── Dockerfile
+├── README.txt
+└── docs/
+    └── Technical_Report.pdf
+
+
+4. DEPENDENCIES INSTALLATION
+
+Install Python dependencies using:
+
+pip3 install -r requirements.txt
+
+ROS 2, Gazebo, PX4, and MAVROS are installed separately as part of the system setup.
+
+
+5. BUILD INSTRUCTIONS
+
+Navigate to the ROS 2 workspace root and build the package:
+
+colcon build
+source install/setup.bash
+
+
+6. RUNNING THE SIMULATION
+
+STEP 1: Start PX4 SITL with Gazebo
+
+cd PX4-Autopilot
+make px4_sitl gazebo
+
+Wait until Gazebo opens and the PX4 console is running.
+
+
+STEP 2: Launch the Autonomous Mission
+
+Open a new terminal:
+
+source install/setup.bash
+ros2 launch autown25_drone mission.launch.py
+
+The drone will:
+- Arm automatically
+- Switch to OFFBOARD mode
+- Execute waypoint navigation
+- Detect ArUco markers
+- Perform stable hover
+- Land autonomously
+
+
+7. FLIGHT LOG GENERATION
+
+PX4 automatically generates a flight log during the mission.
+
+Log location:
+
+PX4-Autopilot/build/px4_sitl_default/log/
+
+
+8. SIMULATION VIDEO REQUIREMENT
+
+The simulation video must:
+- Be a single, continuous, uncut recording
+- Show split-screen view:
+  - Gazebo third-person drone view
+  - Terminal or QGroundControl showing OFFBOARD mode
+- Cover the entire mission from takeoff to landing
+
+Video file name:
+
+TeamID_TeamName_SimVideo.mp4
+
+
+9. DOCKER COMPATIBILITY
+
+The code is compatible with the standard Docker container provided by the organizers.
+
+Docker build command:
+
+docker build -t autown25_drone .
+
+Docker run command:
+
+docker run autown25_drone
+
+
+10. NOTES
+
+- The mission is executed fully autonomously.
+- No manual control or intervention is used.
+- All submission requirements specified in the AUTOwn’25 rulebook are satisfied.
+
+
+11. CONTACT
+
+All communication regarding this submission should be done through the official competition channels.
